@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAPM Course Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --w1: #7C3AED; --w1l: #EDE9FE; --w1m: #C4B5FD; --w1d: #4C1D95;
+  --w2: #059669; --w2l: #D1FAE5; --w2m: #6EE7B7; --w2d: #064E3B;
+  --w3: #2563EB; --w3l: #DBEAFE; --w3m: #93C5FD; --w3d: #1E3A8A;
+  --w4: #9333EA; --w4l: #F3E8FF; --w4m: #D8B4FE; --w4d: #581C87;
+  --w5: #EA580C; --w5l: #FFF7ED; --w5m: #FDBA74; --w5d: #7C2D12;
+  --w6: #0891B2; --w6l: #ECFEFF; --w6m: #67E8F9; --w6d: #164E63;
+  --bg: #0A0A0F;
+  --surface: #12121A;
+  --surface2: #1A1A26;
+  --border: rgba(255,255,255,0.06);
+  --text: #F1F0F7;
+  --muted: #7B7A8E;
+  --accent: #7C3AED;
+  --radius: 14px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Animated background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(124,58,237,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 80%, rgba(8,145,178,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(37,99,235,0.04) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* Header */
+.hero {
+  text-align: center;
+  margin-bottom: 64px;
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--surface2);
+  border: 0.5px solid var(--border);
+  padding: 6px 16px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+.hero-tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+}
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #F1F0F7 0%, #9B8FCA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+}
+.hero-sub {
+  font-size: 16px;
+  color: var(--muted);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+}
+
+/* Week sections */
+.week-section {
+  margin-bottom: 32px;
+  opacity: 0;
+  transform: translateY(30px);
+}
+.week-section.visible {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.week-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.week-number {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  min-width: 32px;
+}
+.week-badge {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 16px;
+  border-radius: 100px;
+  letter-spacing: 0.01em;
+}
+.week-line {
+  flex: 1;
+  height: 0.5px;
+  background: var(--border);
+}
+
+/* Session grid */
+.sessions {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+/* Session card */
+.session-card {
+  position: relative;
+  border-radius: var(--radius);
+  border: 0.5px solid var(--border);
+  padding: 16px 14px 14px;
+  cursor: pointer;
+  background: var(--surface);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.25s ease,
+              border-color 0.25s ease;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+.session-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: var(--radius);
+}
+.session-card:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+.session-card:hover::before { opacity: 1; }
+.session-card:active { transform: translateY(-2px) scale(1.005); }
+
+.session-card.tbd {
+  opacity: 0.28;
+  cursor: default;
+  pointer-events: none;
+}
+
+.s-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  opacity: 0.6;
+}
+.s-title {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+.s-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.chip {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 100px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+/* Ripple effect */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: rippleAnim 0.6s linear;
+  background: rgba(255,255,255,0.08);
+  pointer-events: none;
+}
+@keyframes rippleAnim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* Week color themes */
+.w1-card { background: linear-gradient(145deg, #12101E, #160E2A); }
+.w1-card:hover { box-shadow: 0 16px 48px rgba(124,58,237,0.25), 0 0 0 0.5px rgba(196,181,253,0.3); border-color: rgba(196,181,253,0.3); }
+.w1-card::before { background: radial-gradient(ellipse at top left, rgba(124,58,237,0.12), transparent 70%); }
+.w1-card .s-num { color: var(--w1m); }
+.w1-card .s-title { color: #E9D5FF; }
+.w1-card .chip { background: rgba(124,58,237,0.2); color: var(--w1m); border: 0.5px solid rgba(196,181,253,0.2); }
+.w1-badge { background: rgba(124,58,237,0.15); color: var(--w1m); border: 0.5px solid rgba(196,181,253,0.25); }
+
+.w2-card { background: linear-gradient(145deg, #0E1A14, #0A1F14); }
+.w2-card:hover { box-shadow: 0 16px 48px rgba(5,150,105,0.2), 0 0 0 0.5px rgba(110,231,183,0.3); border-color: rgba(110,231,183,0.3); }
+.w2-card::before { background: radial-gradient(ellipse at top left, rgba(5,150,105,0.1), transparent 70%); }
+.w2-card .s-num { color: var(--w2m); }
+.w2-card .s-title { color: #A7F3D0; }
+.w2-card .chip { background: rgba(5,150,105,0.2); color: var(--w2m); border: 0.5px solid rgba(110,231,183,0.2); }
+.w2-badge { background: rgba(5,150,105,0.15); color: var(--w2m); border: 0.5px solid rgba(110,231,183,0.25); }
+
+.w3-card { background: linear-gradient(145deg, #0D1626, #0A1422); }
+.w3-card:hover { box-shadow: 0 16px 48px rgba(37,99,235,0.2), 0 0 0 0.5px rgba(147,197,253,0.3); border-color: rgba(147,197,253,0.3); }
+.w3-card::before { background: radial-gradient(ellipse at top left, rgba(37,99,235,0.1), transparent 70%); }
+.w3-card .s-num { color: var(--w3m); }
+.w3-card .s-title { color: #BFDBFE; }
+.w3-card .chip { background: rgba(37,99,235,0.2); color: var(--w3m); border: 0.5px solid rgba(147,197,253,0.2); }
+.w3-badge { background: rgba(37,99,235,0.15); color: var(--w3m); border: 0.5px solid rgba(147,197,253,0.25); }
+
+.w4-card { background: linear-gradient(145deg, #14101E, #180D26); }
+.w4-card:hover { box-shadow: 0 16px 48px rgba(147,51,234,0.2), 0 0 0 0.5px rgba(216,180,254,0.3); border-color: rgba(216,180,254,0.3); }
+.w4-card::before { background: radial-gradient(ellipse at top left, rgba(147,51,234,0.1), transparent 70%); }
+.w4-card .s-num { color: var(--w4m); }
+.w4-card .s-title { color: #E9D5FF; }
+.w4-card .chip { background: rgba(147,51,234,0.2); color: var(--w4m); border: 0.5px solid rgba(216,180,254,0.2); }
+.w4-badge { background: rgba(147,51,234,0.15); color: var(--w4m); border: 0.5px solid rgba(216,180,254,0.25); }
+
+.w5-card { background: linear-gradient(145deg, #1A1108, #1C0F06); }
+.w5-card:hover { box-shadow: 0 16px 48px rgba(234,88,12,0.2), 0 0 0 0.5px rgba(253,186,116,0.3); border-color: rgba(253,186,116,0.3); }
+.w5-card::before { background: radial-gradient(ellipse at top left, rgba(234,88,12,0.1), transparent 70%); }
+.w5-card .s-num { color: var(--w5m); }
+.w5-card .s-title { color: #FED7AA; }
+.w5-card .chip { background: rgba(234,88,12,0.2); color: var(--w5m); border: 0.5px solid rgba(253,186,116,0.2); }
+.w5-badge { background: rgba(234,88,12,0.15); color: var(--w5m); border: 0.5px solid rgba(253,186,116,0.25); }
+
+.w6-card { background: linear-gradient(145deg, #0A1820, #081622); }
+.w6-card:hover { box-shadow: 0 16px 48px rgba(8,145,178,0.2), 0 0 0 0.5px rgba(103,232,249,0.3); border-color: rgba(103,232,249,0.3); }
+.w6-card::before { background: radial-gradient(ellipse at top left, rgba(8,145,178,0.1), transparent 70%); }
+.w6-card .s-num { color: var(--w6m); }
+.w6-card .s-title { color: #A5F3FC; }
+.w6-card .chip { background: rgba(8,145,178,0.2); color: var(--w6m); border: 0.5px solid rgba(103,232,249,0.2); }
+.w6-badge { background: rgba(8,145,178,0.15); color: var(--w6m); border: 0.5px solid rgba(103,232,249,0.25); }
+
+/* Detail Panel Overlay */
+.panel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0);
+  z-index: 100;
+  pointer-events: none;
+  transition: background 0.4s ease;
+}
+.panel-overlay.open {
+  background: rgba(0,0,0,0.6);
+  pointer-events: all;
+  backdrop-filter: blur(4px);
+}
+
+.detail-panel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: min(520px, 92vw);
+  background: #0F0F1C;
+  border-left: 0.5px solid var(--border);
+  z-index: 101;
+  transform: translateX(100%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.detail-panel.open {
+  transform: translateX(0);
+}
+
+.panel-top {
+  padding: 28px 28px 0;
+}
+.panel-close {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 0.5px solid var(--border);
+  background: var(--surface2);
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: 24px;
+  transition: all 0.2s;
+}
+.panel-close:hover { background: var(--surface); color: var(--text); }
+
+.panel-week-tag {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+  display: inline-block;
+  margin-bottom: 14px;
+}
+.panel-session-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+.panel-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
+}
+.panel-divider {
+  height: 0.5px;
+  background: var(--border);
+  margin: 0 -28px 24px;
+}
+.panel-body {
+  padding: 0 28px 40px;
+  flex: 1;
+}
+.panel-desc {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #C4C2D4;
+  margin-bottom: 28px;
+  font-weight: 300;
+}
+.panel-section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.topic-list {
+  list-style: none;
+  margin-bottom: 28px;
+}
+.topic-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: #D4D2E0;
+  padding: 9px 0;
+  border-bottom: 0.5px solid var(--border);
+  line-height: 1.5;
+}
+.topic-list li:last-child { border-bottom: none; }
+.topic-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+.panel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.panel-chip {
+  font-size: 12px;
+  padding: 5px 14px;
+  border-radius: 100px;
+  font-weight: 400;
+}
+
+/* Loading state for panel */
+.panel-loader {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 8px 0;
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface2) 25%, var(--surface) 50%, var(--surface2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* Animations */
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px var(--accent); }
+  50% { opacity: 0.6; box-shadow: 0 0 4px var(--accent); }
+}
+
+/* Floating orbs background */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+  animation: orbFloat 12s ease-in-out infinite alternate;
+}
+.orb1 { width: 500px; height: 500px; background: #7C3AED; top: -100px; left: -100px; }
+.orb2 { width: 400px; height: 400px; background: #2563EB; bottom: -80px; right: -80px; animation-delay: -4s; }
+.orb3 { width: 300px; height: 300px; background: #0891B2; top: 50%; left: 50%; animation-delay: -8s; }
+@keyframes orbFloat {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(30px, 20px) scale(1.05); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+/* Progress bar at top */
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #7C3AED, #2563EB, #0891B2);
+  z-index: 200;
+  transition: width 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .sessions { grid-template-columns: repeat(2, 1fr); }
+  .detail-panel { width: 100vw; }
+}
+@media (max-width: 480px) {
+  .sessions { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="page">
+  <div class="hero">
+    <div class="hero-tag">SAP BTP · CAP Framework</div>
+    <h1>CAPM Course Roadmap</h1>
+    <p class="hero-sub">6 weeks · 30 sessions · Full-stack BTP development</p>
+  </div>
+
+  <div id="courseMap"></div>
+</div>
+
+<!-- Detail Panel -->
+<div class="panel-overlay" id="overlay" onclick="closePanel()"></div>
+<div class="detail-panel" id="detailPanel">
+  <div class="panel-top">
+    <button class="panel-close" onclick="closePanel()">✕</button>
+    <div id="panelWeekTag" class="panel-week-tag"></div>
+    <div id="panelSessionNum" class="panel-session-num"></div>
+    <div id="panelTitle" class="panel-title"></div>
+    <div class="panel-divider"></div>
+  </div>
+  <div class="panel-body">
+    <div id="panelContent"></div>
+  </div>
+</div>
+
+<script>
+const weeks = [
+  {
+    num: 1, label: "Week 1", title: "SAP BTP Foundations",
+    colorClass: "w1", badgeClass: "w1-badge", cardClass: "w1-card",
+    accentColor: "#7C3AED", dotColor: "#C4B5FD",
+    sessions: [
+      {
+        num: "S1", title: "What is SAP BTP?",
+        chips: ["BTP overview", "cloud platform"],
+        desc: "SAP Business Technology Platform (BTP) is SAP's unified cloud platform that brings together data management, analytics, application development, automation, and integration capabilities. In this session you will understand why BTP exists, how it compares to traditional SAP ERP deployments, and what kind of applications and services you can build and run on it.",
+        topics: [
+          "History and evolution of SAP's cloud strategy",
+          "BTP pillars: Database & Data Management, Analytics, Application Development, Integration",
+          "Global data centers and BTP regions",
+          "BTP vs. traditional SAP On-Premise — key differences",
+          "Real-world use cases companies are solving with BTP"
+        ],
+        tags: ["SAP BTP", "Cloud Platform", "Enterprise IT", "SaaS / PaaS"]
+      },
+      {
+        num: "S2", title: "BTP Cockpit & Account Structure",
+        chips: ["cockpit", "subaccounts"],
+        desc: "The BTP Cockpit is your central control plane for everything on the platform. This session walks through the account hierarchy — Global Account → Directories → Subaccounts — and teaches you how to navigate the Cockpit, set up your trial account, and understand service entitlements.",
+        topics: [
+          "Global account vs. subaccount hierarchy",
+          "Setting up a BTP Trial account step by step",
+          "Navigating the BTP Cockpit interface",
+          "Entitlements, quotas and service plans",
+          "Cloud Foundry environment vs. Kyma environment"
+        ],
+        tags: ["BTP Cockpit", "Subaccounts", "Trial Account", "Entitlements"]
+      },
+      {
+        num: "S3", title: "SAP CAP — What & Why",
+        chips: ["CAP intro", "CDS basics"],
+        desc: "SAP Cloud Application Programming Model (CAP) is an open framework for building enterprise-grade cloud services and applications. This session introduces the CAP philosophy — convention over configuration — and shows how CDS (Core Data Services) makes backend development expressive and concise.",
+        topics: [
+          "CAP architecture overview: db → srv → app layers",
+          "What CDS (Core Data Services) is and why it matters",
+          "CAP vs. traditional SAP ABAP development",
+          "Supported databases: SQLite (local) and SAP HANA (cloud)",
+          "CAP's built-in OData exposure and REST support"
+        ],
+        tags: ["CAP", "CDS", "OData", "Node.js", "Java"]
+      },
+      {
+        num: "S4", title: "Dev Environment Setup",
+        chips: ["VS Code", "CDS CLI", "BAS"],
+        desc: "Before writing your first CDS file, you need the right tools configured. This session covers installing Node.js, the CDS CLI, SAP Business Application Studio (BAS), and VS Code with CDS extensions. You will run your first hello-world CAP service locally.",
+        topics: [
+          "Installing Node.js LTS and npm",
+          "Installing @sap/cds-dk globally via npm",
+          "Setting up VS Code with CDS Language Support extension",
+          "Introduction to SAP Business Application Studio (BAS) on BTP",
+          "Running your first 'cds watch' local server"
+        ],
+        tags: ["Node.js", "CDS CLI", "VS Code", "BAS", "Local dev"]
+      },
+      {
+        num: "S5", title: "BTP Services & Initial Steps",
+        chips: ["HANA Cloud", "CF", "service binding"],
+        desc: "This session bridges theory and hands-on practice. You will provision key BTP services — SAP HANA Cloud, Destination Service, and XSUAA — and understand how Cloud Foundry orgs, spaces, and service bindings work together to run a CAP application in the cloud.",
+        topics: [
+          "Provisioning SAP HANA Cloud from the Cockpit",
+          "Cloud Foundry orgs and spaces explained",
+          "What is a service instance and a service binding?",
+          "Destination Service introduction",
+          "Overview of the MTA (Multi-Target Application) concept"
+        ],
+        tags: ["HANA Cloud", "Cloud Foundry", "Service Binding", "MTA", "Destination"]
+      }
+    ]
+  },
+  {
+    num: 2, label: "Week 2", title: "Database & Service Layer",
+    colorClass: "w2", badgeClass: "w2-badge", cardClass: "w2-card",
+    accentColor: "#059669", dotColor: "#6EE7B7",
+    sessions: [
+      {
+        num: "S1", title: "CAPM template & project structure",
+        chips: ["cds init", "use cases"],
+        desc: "Every CAP project starts with a well-defined folder structure. This session shows you how 'cds init' scaffolds the project, explains what each folder and file does, and walks through real use cases where this structure makes scaling and maintenance easier.",
+        topics: [
+          "Running 'cds init <project-name>' to scaffold",
+          "The db/, srv/, app/, and root-level files explained",
+          "package.json CAP configuration (.cds profile)",
+          "Understanding .cdsrc.json and cds.requires sections",
+          "Real use cases: procurement, HR, inventory systems"
+        ],
+        tags: ["cds init", "project scaffold", "folder structure"]
+      },
+      {
+        num: "S2", title: "DB & SRV folders, HANA deploy",
+        chips: ["tables", "db integration"],
+        desc: "This session dives into creating CDS entities in the db/ folder, understanding how CAP maps them to database tables, and deploying them to SAP HANA Cloud using hdb-deploy and cds deploy.",
+        topics: [
+          "Defining entities with 'entity' keyword in .cds files",
+          "Scalar types: String, Integer, Date, UUID, Decimal",
+          "Using 'cds deploy --to hana' for HANA deployment",
+          "HDI containers and what happens inside HANA Cloud",
+          "Inspecting deployed tables via HANA Database Explorer"
+        ],
+        tags: ["entities", "HANA deploy", "HDI", "cds deploy"]
+      },
+      {
+        num: "S3", title: "Views, deploy & ENV file",
+        chips: ["CDS views", ".env"],
+        desc: "CDS views let you expose pre-computed projections of your data. This session covers creating views in CDS, deploying them, and managing environment-specific configuration via .env and default-env.json files for local development.",
+        topics: [
+          "Defining views with 'view' and 'as select from'",
+          "Calculated fields and expressions in CDS views",
+          "The .env file for local DB credentials",
+          "default-env.json for VCAP_SERVICES simulation locally",
+          "Deploying views to HANA and verifying in SQL console"
+        ],
+        tags: ["CDS views", ".env", "VCAP_SERVICES", "default-env"]
+      },
+      {
+        num: "S4", title: "SRV files, annotations & testing",
+        chips: ["service def", "testing"],
+        desc: "The srv/ folder is where you expose your data as OData services. This session teaches writing service definitions, adding CDS annotations to control behavior, and using cds watch + curl or Postman to test your endpoints.",
+        topics: [
+          "Creating .cds service files with 'service MyService'",
+          "Exposing entities and views inside a service",
+          "@readonly, @insertonly and access control annotations",
+          "Auto-generated OData $metadata endpoint",
+          "Testing with cds watch, curl, and Postman collections"
+        ],
+        tags: ["service definition", "annotations", "OData", "testing"]
+      },
+      {
+        num: "S5", title: "OData, types, associations",
+        chips: ["V4 OData", "compositions"],
+        desc: "CAP natively speaks OData V4. This session goes deeper into OData concepts — navigations, associations, compositions — and how CAP's type system (aspects, custom types, structured types) maps to OData complex types and navigation properties.",
+        topics: [
+          "OData V4 service document and metadata explained",
+          "Associations: one-to-many, many-to-one with 'Association to'",
+          "Compositions vs. Associations — deep inserts and cascades",
+          "Custom types and aspects for reusable definitions",
+          "Converting a CDS view into a fully navigable OData entity"
+        ],
+        tags: ["OData V4", "associations", "compositions", "aspects"]
+      }
+    ]
+  },
+  {
+    num: 3, label: "Week 3", title: "Handlers & Integrations",
+    colorClass: "w3", badgeClass: "w3-badge", cardClass: "w3-card",
+    accentColor: "#2563EB", dotColor: "#93C5FD",
+    sessions: [
+      {
+        num: "S1", title: "JS handlers: ON / AFTER / BEFORE",
+        chips: ["req object", "events"],
+        desc: "CAP's event-based handler model gives you precise control over every database operation. This session teaches the three handler phases — BEFORE (validate), ON (replace default), AFTER (transform results) — and how to use the 'req' request object to access data, user info, and query details.",
+        topics: [
+          "The CAP event lifecycle: BEFORE → ON → AFTER",
+          "Writing handlers in JavaScript with module.exports",
+          "req.data, req.query, req.user, req.headers explained",
+          "Throwing errors with req.error() and req.reject()",
+          "Using srv.before(), srv.on(), srv.after() with entity names"
+        ],
+        tags: ["handlers", "BEFORE", "ON", "AFTER", "req object"]
+      },
+      {
+        num: "S2", title: "Custom actions & functions",
+        chips: ["table struct", "handlers"],
+        desc: "Beyond standard CRUD, CAP lets you define custom Actions (data-changing) and Functions (read-only) in CDS. This session shows how to declare them in the service definition, bind them to JavaScript handlers, and call them from OData.",
+        topics: [
+          "Declaring 'action' and 'function' in .cds service files",
+          "Bound vs. unbound actions and functions",
+          "Returning structured types and arrays from functions",
+          "Calling actions via POST and functions via GET in OData",
+          "Using custom functions to aggregate table data"
+        ],
+        tags: ["actions", "functions", "custom logic", "OData calls"]
+      },
+      {
+        num: "S3", title: "3rd party APIs via axios",
+        chips: ["axios", "node.js"],
+        desc: "Real applications rarely stand alone. This session shows how to call external REST APIs from inside a CAP service handler using axios, handle async/await patterns, map external data into CAP entities, and deal with errors gracefully.",
+        topics: [
+          "Installing and importing axios in a CAP project",
+          "Making GET/POST requests inside CAP handlers",
+          "Handling async/await and try/catch properly",
+          "Mapping external API response to CDS entity structure",
+          "Environment variables for API keys and base URLs"
+        ],
+        tags: ["axios", "REST", "async/await", "external API"]
+      },
+      {
+        num: "S4", title: "S/4 HANA Cloud & Destination",
+        chips: ["destination", "BTP"],
+        desc: "SAP Destination Service is the BTP-native way to store connection credentials and reach backend systems like S/4 HANA Public Cloud. This session covers creating destinations in the Cockpit, configuring them in mta.yaml, and calling S/4 APIs from CAP.",
+        topics: [
+          "What the BTP Destination Service is and when to use it",
+          "Creating an HTTP destination in the BTP Cockpit",
+          "Configuring destination in mta.yaml requires section",
+          "Using @sap-cloud-sdk/http-client to call via destination",
+          "Calling a real S/4 HANA OData API (e.g. BusinessPartner)"
+        ],
+        tags: ["Destination", "S/4 HANA", "Cloud SDK", "BTP connectivity"]
+      },
+      {
+        num: "S5", title: "V2 / V4 services & proxy",
+        chips: ["V4 proxy", "S4 V4 svc"],
+        desc: "Many SAP backend systems still expose OData V2. CAP can act as a smart proxy — consuming V2 services and re-exposing them as clean V4. This session shows the full flow: importing external APIs, creating proxy services in CDS, and extending them with custom logic.",
+        topics: [
+          "Differences between OData V2 and V4",
+          "Importing external API metadata with 'cds import'",
+          "Creating a proxy service with 'extend service' in CDS",
+          "Configuring cds.requires for external service consumption",
+          "Testing the V4 proxy locally with mock data and remotely"
+        ],
+        tags: ["OData V2", "OData V4", "proxy", "cds import", "mock"]
+      }
+    ]
+  },
+  {
+    num: 4, label: "Week 4", title: "UI, Deploy & Auth",
+    colorClass: "w4", badgeClass: "w4-badge", cardClass: "w4-card",
+    accentColor: "#9333EA", dotColor: "#D8B4FE",
+    sessions: [
+      {
+        num: "S1", title: "UI app & Fiori annotations",
+        chips: ["Fiori", "UI5"],
+        desc: "CAP integrates with SAP Fiori Elements to generate rich, data-driven UIs from annotations alone — no custom frontend code required. This session shows how to add a UI5 Fiori app to a CAP project and use CDS annotations to control list pages, object pages, and form layouts.",
+        topics: [
+          "Adding a Fiori Elements app using 'cds add fiori'",
+          "@UI.LineItem for list page columns",
+          "@UI.FieldGroup and @UI.Facets for object page sections",
+          "@UI.SelectionFields for filter bar configuration",
+          "Running the full CAP + Fiori app locally with cds watch"
+        ],
+        tags: ["Fiori Elements", "UI5", "annotations", "List Page", "Object Page"]
+      },
+      {
+        num: "S2", title: "MTA deploy & log monitoring",
+        chips: ["MTA", "CF logs"],
+        desc: "Deploying a CAP app to BTP Cloud Foundry requires an MTA (Multi-Target Application) descriptor. This session walks through the mta.yaml file, the 'mbt build' and 'cf deploy' commands, and how to monitor running apps and stream logs.",
+        topics: [
+          "Anatomy of an mta.yaml: modules, resources, requires",
+          "Running 'cds add mta' to generate the descriptor",
+          "Building the .mtar archive with 'mbt build'",
+          "Deploying with 'cf deploy' and watching the progress",
+          "Streaming logs with 'cf logs <app-name> --recent'"
+        ],
+        tags: ["MTA", "mta.yaml", "mbt build", "cf deploy", "CF logs"]
+      },
+      {
+        num: "S3", title: "NoAuth / Basic / XSUAA",
+        chips: ["XSUAA", "auth types"],
+        desc: "CAP supports three layers of authentication, chosen based on deployment context. NoAuth is for local dev, Basic Auth for simple scenarios, and XSUAA (SAP's OAuth2-based UAA service) for production BTP apps. This session covers all three with hands-on configuration.",
+        topics: [
+          "NoAuth: disabling auth for local development",
+          "Basic Auth with cds.requires.auth = 'basic'",
+          "XSUAA: how OAuth2 and JWT tokens work in BTP",
+          "Creating and binding the XSUAA service instance",
+          "Reading req.user, roles, and tenant from JWT token"
+        ],
+        tags: ["NoAuth", "Basic Auth", "XSUAA", "OAuth2", "JWT"]
+      },
+      {
+        num: "S4", title: "File System & Stream module",
+        chips: ["fs module", "streams"],
+        desc: "Not all data lives in a database. CAP handlers can interact with the Node.js file system and streams to handle file uploads, CSV processing, and large data exports. This session shows practical patterns using Node.js 'fs' and 'stream' modules inside CAP handlers.",
+        topics: [
+          "Reading files with fs.readFileSync and fs.createReadStream",
+          "Writing files and temp files in a CAP Cloud Foundry app",
+          "Streaming large payloads to avoid memory overflow",
+          "Handling multipart form uploads for file attachments",
+          "Piping CSV data into CAP entities via bulk insert"
+        ],
+        tags: ["fs module", "streams", "file upload", "CSV", "bulk insert"]
+      },
+      {
+        num: "S5", title: "Role-based auth & WorkZone",
+        chips: ["roles", "WorkZone"],
+        desc: "XSUAA supports fine-grained role templates and role collections. This session shows how to define roles in xs-security.json, restrict service endpoints with @requires, and add the deployed app to SAP Build Work Zone for a unified launchpad experience.",
+        topics: [
+          "Defining role-templates and scopes in xs-security.json",
+          "Using @requires: 'RoleName' in CDS service definitions",
+          "Assigning roles to users via BTP Cockpit role collections",
+          "Testing role-based access with different JWT tokens",
+          "Registering the app in SAP Build Work Zone (Standard)"
+        ],
+        tags: ["roles", "scopes", "xs-security.json", "WorkZone", "launchpad"]
+      }
+    ]
+  },
+  {
+    num: 5, label: "Week 5", title: "CI/CD & DevOps",
+    colorClass: "w5", badgeClass: "w5-badge", cardClass: "w5-card",
+    accentColor: "#EA580C", dotColor: "#FDBA74",
+    sessions: [
+      {
+        num: "S1", title: "CI/CD instance & GitHub hook",
+        chips: ["Cockpit", "webhook"],
+        desc: "SAP BTP provides a built-in Continuous Integration & Delivery service. This session shows how to create a CI/CD service instance in the Cockpit, connect it to a GitHub repository using webhooks, and trigger automatic builds on every push.",
+        topics: [
+          "Enabling the SAP Continuous Integration & Delivery service",
+          "Creating a GitHub personal access token for BTP",
+          "Adding a webhook in GitHub to notify BTP on push",
+          "Configuring a pipeline job in the CI/CD service UI",
+          "Watching the build log and understanding pipeline stages"
+        ],
+        tags: ["CI/CD", "GitHub webhook", "BTP pipeline", "auto-build"]
+      },
+      {
+        num: "S2", title: "CTMS config with CI/CD",
+        chips: ["CTMS", "pipeline"],
+        desc: "Change and Transport Management System (CTMS) on BTP ensures controlled promotion of changes across landscapes (Dev → QA → Prod). This session integrates CTMS with the CI/CD pipeline so deployments require formal approval and are fully traceable.",
+        topics: [
+          "What CTMS is and why it matters for enterprise governance",
+          "Creating transport routes: Dev → QA → Production",
+          "Linking the CI/CD pipeline to a CTMS transport request",
+          "Approving and releasing a transport through the UI",
+          "Audit trail and change documentation in CTMS"
+        ],
+        tags: ["CTMS", "transport", "governance", "approval workflow"]
+      },
+      {
+        num: "S3", title: "Theme designing",
+        chips: ["UI theme", "branding"],
+        desc: "SAP Theming lets you brand Fiori apps with custom colors, fonts, and styles using the UI Theme Designer on BTP. This session shows how to create a custom theme, apply it to a WorkZone site, and override Fiori design tokens for corporate branding.",
+        topics: [
+          "Launching the SAP UI Theme Designer from BTP Cockpit",
+          "Customising color palette, typography, and component styles",
+          "Exporting and deploying the theme to BTP",
+          "Assigning the custom theme to a WorkZone site",
+          "Understanding Horizon theme and design tokens"
+        ],
+        tags: ["UI Theme Designer", "branding", "Horizon", "design tokens"]
+      },
+      {
+        num: "S4", title: "TBD", chips: [], tbd: true,
+        desc: "", topics: [], tags: []
+      },
+      {
+        num: "S5", title: "TBD", chips: [], tbd: true,
+        desc: "", topics: [], tags: []
+      }
+    ]
+  },
+  {
+    num: 6, label: "Week 6", title: "Real-time Project",
+    colorClass: "w6", badgeClass: "w6-badge", cardClass: "w6-card",
+    accentColor: "#0891B2", dotColor: "#67E8F9",
+    sessions: [
+      {
+        num: "S1", title: "Architecture planning & stories",
+        chips: ["design", "breakdown"],
+        desc: "Real projects start with clear architecture. This session teaches how to analyze a business requirement, design the data model and service layers, and break the work into development stories — just like an actual sprint planning session at an SAP customer engagement.",
+        topics: [
+          "Translating business requirements into CDS entities",
+          "Drawing the service layer architecture diagram",
+          "Writing user stories with acceptance criteria",
+          "Deciding what belongs in db/, srv/, and app/",
+          "Identifying integration points with S/4 or third-party APIs"
+        ],
+        tags: ["architecture", "user stories", "sprint planning", "data modeling"]
+      },
+      {
+        num: "S2", title: "Backend CRUD design",
+        chips: ["entities", "services"],
+        desc: "With the architecture defined, you implement the full backend: entities, associations, service exposures, and custom validations. This session focuses on building a production-quality CAP backend for the real project's core domain.",
+        topics: [
+          "Creating the full entity model with proper associations",
+          "Implementing input validation with BEFORE handlers",
+          "Custom business logic in ON handlers for complex operations",
+          "Error handling patterns with req.error() and HTTP status codes",
+          "Unit testing handlers with cds.test() and jest"
+        ],
+        tags: ["CRUD", "validation", "error handling", "testing", "jest"]
+      },
+      {
+        num: "S3", title: "Large dataset + actions",
+        chips: ["pagination", "perf"],
+        desc: "Enterprise data is large. This session shows patterns for handling thousands of records efficiently in CAP — using server-side pagination, batch inserts, and custom actions that process data in chunks rather than loading everything into memory.",
+        topics: [
+          "$top, $skip, and $count for OData server-side pagination",
+          "Streaming query results instead of loading all rows",
+          "Bulk INSERT with cds.run(INSERT.into(...))",
+          "Custom actions for batch processing with progress tracking",
+          "Measuring and improving query performance in HANA"
+        ],
+        tags: ["pagination", "bulk insert", "performance", "batch", "HANA queries"]
+      },
+      {
+        num: "S4", title: "Transaction jobs",
+        chips: ["batch", "async jobs"],
+        desc: "Some operations — like month-end processing or bulk notifications — cannot run synchronously within an HTTP request. This session shows how to implement background jobs in CAP using SAP Job Scheduling Service and asynchronous processing patterns.",
+        topics: [
+          "When to use background jobs vs. synchronous handlers",
+          "Introduction to SAP Job Scheduling Service on BTP",
+          "Creating a job endpoint in a CAP service",
+          "Binding and configuring the Job Scheduler service",
+          "Monitoring job runs and handling failures with retry logic"
+        ],
+        tags: ["Job Scheduler", "async", "background jobs", "BTP service"]
+      },
+      {
+        num: "S5", title: "Deploy & add to WorkZone",
+        chips: ["MTA", "WorkZone"],
+        desc: "The final session brings everything together: a full MTA deployment of the complete project — backend, frontend, auth, and all BTP services — followed by registering the app in SAP Build Work Zone so end users access it through a unified launchpad.",
+        topics: [
+          "Final mta.yaml review with all modules and resources",
+          "Running the full 'mbt build && cf deploy' pipeline",
+          "Post-deployment smoke testing via BTP Cockpit",
+          "Registering the Fiori app in the WorkZone content manager",
+          "End-to-end walkthrough: user logs in via WorkZone → app loads"
+        ],
+        tags: ["MTA", "full deployment", "WorkZone", "content manager", "smoke test"]
+      }
+    ]
+  }
+];
+
+function buildCourseMap() {
+  const container = document.getElementById('courseMap');
+  weeks.forEach((week, wi) => {
+    const section = document.createElement('div');
+    section.className = 'week-section';
+    section.style.animationDelay = `${wi * 0.12 + 0.3}s`;
+
+    const header = `
+      <div class="week-header">
+        <span class="week-number">${week.label}</span>
+        <span class="week-badge ${week.badgeClass}">${week.title}</span>
+        <div class="week-line"></div>
+      </div>`;
+
+    const cards = week.sessions.map((s, si) => {
+      if (s.tbd) {
+        return `<div class="session-card ${week.cardClass} tbd">
+          <div class="s-num">${s.num}</div>
+          <div class="s-title" style="opacity:0.4">Coming soon</div>
+        </div>`;
+      }
+      const chips = s.chips.map(c => `<span class="chip">${c}</span>`).join('');
+      return `<div class="session-card ${week.cardClass}" onclick="openPanel(${week.num-1},${si},event)" data-week="${week.num-1}" data-session="${si}">
+        <div class="s-num">${s.num}</div>
+        <div class="s-title">${s.title}</div>
+        <div class="s-chips">${chips}</div>
+      </div>`;
+    }).join('');
+
+    section.innerHTML = header + `<div class="sessions">${cards}</div>`;
+    container.appendChild(section);
+  });
+
+  // Intersection observer for stagger
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.week-section').forEach(el => observer.observe(el));
+}
+
+function openPanel(weekIdx, sessionIdx, event) {
+  const week = weeks[weekIdx];
+  const session = week.sessions[sessionIdx];
+  if (session.tbd) return;
+
+  // Ripple
+  const card = event.currentTarget;
+  const rect = card.getBoundingClientRect();
+  const ripple = document.createElement('span');
+  const size = Math.max(rect.width, rect.height) * 2;
+  ripple.className = 'ripple';
+  ripple.style.cssText = `width:${size}px;height:${size}px;left:${event.clientX - rect.left - size/2}px;top:${event.clientY - rect.top - size/2}px`;
+  card.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 700);
+
+  // Set panel header
+  document.getElementById('panelWeekTag').textContent = `${week.label} · ${week.title}`;
+  document.getElementById('panelWeekTag').className = `panel-week-tag ${week.badgeClass}`;
+  document.getElementById('panelSessionNum').textContent = `Session ${session.num}`;
+  document.getElementById('panelTitle').textContent = session.title;
+
+  // Show skeleton loader
+  const content = document.getElementById('panelContent');
+  content.innerHTML = `
+    <div class="panel-loader">
+      <div class="skeleton" style="height:14px;width:90%"></div>
+      <div class="skeleton" style="height:14px;width:75%"></div>
+      <div class="skeleton" style="height:14px;width:82%"></div>
+      <div class="skeleton" style="height:14px;width:60%"></div>
+      <div style="height:8px"></div>
+      <div class="skeleton" style="height:12px;width:40%"></div>
+      <div style="height:4px"></div>
+      ${[1,2,3,4,5].map(() => `<div class="skeleton" style="height:11px;width:${70+Math.random()*25|0}%"></div>`).join('')}
+    </div>`;
+
+  // Open panel
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('detailPanel').classList.add('open');
+
+  // Simulate loading then fill content
+  setTimeout(() => {
+    const topicItems = session.topics.map(t =>
+      `<li><span class="topic-dot" style="background:${week.dotColor}"></span>${t}</li>`
+    ).join('');
+    const tagChips = session.tags.map(t =>
+      `<span class="panel-chip" style="background:${week.accentColor}22;color:${week.dotColor};border:0.5px solid ${week.dotColor}44">${t}</span>`
+    ).join('');
+
+    content.style.opacity = '0';
+    content.innerHTML = `
+      <p class="panel-desc">${session.desc}</p>
+      <div class="panel-section-title">What you'll learn</div>
+      <ul class="topic-list">${topicItems}</ul>
+      <div class="panel-section-title">Topics & tools</div>
+      <div class="panel-chips">${tagChips}</div>`;
+
+    requestAnimationFrame(() => {
+      content.style.transition = 'opacity 0.4s ease';
+      content.style.opacity = '1';
+    });
+  }, 900);
+}
+
+function closePanel() {
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('detailPanel').classList.remove('open');
+}
+
+// Close on Escape
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+
+// Progress bar on scroll
+window.addEventListener('scroll', () => {
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+});
+
+buildCourseMap();
+</script>
+</body>
+</html>
